@@ -83,7 +83,7 @@ class MainActivity : Activity() {
  private fun alert(s:String){AlertDialog.Builder(this).setTitle("TOKYO PANEL").setMessage(s).setPositiveButton("OK",null).show()}
  override fun onDestroy(){tts?.shutdown();tone?.release();super.onDestroy()}
  inner class TargetView:View(this){
-  val p=Paint(3);var x=100f;var y=100f;var last=0L;var hits=0;var attempts=0
+ val p=Paint(3);var targetX=100f;var targetY=100f;var last=0L;var hits=0;var attempts=0
   var stats:((Int,Int)->Unit)?=null
   override fun onDraw(c:Canvas){c.drawColor(Color.rgb(19,27,42));p.color=Color.rgb(50,70,90);p.style=Paint.Style.STROKE;for(i in 1..3)c.drawCircle(width/2f,height/2f,i*35f,p)
    if(System.currentTimeMillis()-last>800){x=(45+Math.random()*(width-90).coerceAtLeast(1)).toFloat();y=(40+Math.random()*(height-80).coerceAtLeast(1)).toFloat();last=System.currentTimeMillis()}
