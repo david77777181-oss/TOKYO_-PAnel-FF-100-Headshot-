@@ -86,9 +86,7 @@ class MainActivity : Activity() {
  val p=Paint(3);var targetX=100f;var targetY=100f;var last=0L;var hits=0;var attempts=0
   var stats:((Int,Int)->Unit)?=null
   override fun onDraw(c:Canvas){c.drawColor(Color.rgb(19,27,42));p.color=Color.rgb(50,70,90);p.style=Paint.Style.STROKE;for(i in 1..3)c.drawCircle(width/2f,height/2f,i*35f,p)
-   if(System.currentTimeMillis()-last>800){x=(45+Math.random()*(width-90).coerceAtLeast(1)).toFloat();y=(40+Math.random()*(height-80).coerceAtLeast(1)).toFloat();last=System.currentTimeMillis()}
-   p.style=Paint.Style.FILL;p.color=cyan;c.drawCircle(x,y,23f,p);p.color=Color.WHITE;c.drawCircle(x,y,11f,p);p.color=Color.RED;c.drawCircle(x,y,4f,p);postInvalidateDelayed(100)
+   if(System.currentTimeMillis()-last>800){targetX=(45+Math.random()*(width-90).coerceAtLeast(1)).toFloat();targetY=(40+Math.random()*(height-80).coerceAtLeast(1)).toFloat();last=System.currentTimeMillis()}
+   p.style=Paint.Style.FILL;p.color=cyan;c.drawCircle(targetX,targetY,23f,p);p.color=Color.WHITE;c.drawCircle(targetX,targetY,11f,p);p.color=Color.RED;c.drawCircle(targetX,targetY,4f,p);postInvalidateDelayed(100)
   }
-  override fun onTouchEvent(e:MotionEvent):Boolean{if(e.action==MotionEvent.ACTION_DOWN){attempts++;val r=if(sw["Headshot Boost • simulator only"]?.isChecked==true)31f else 23f;if(hypot(e.x-x,e.y-y)<=r){hits++;x=(40+Math.random()*(width-80).coerceAtLeast(1)).toFloat();y=(35+Math.random()*(height-70).coerceAtLeast(1)).toFloat();last=System.currentTimeMillis()};stats?.invoke(hits,attempts);invalidate();return true};return true}
- }
-}
+  override fun onTouchEvent(e:MotionEvent):Boolean{if(e.action==MotionEvent.ACTION_DOWN){attempts++;val r=if(sw["Headshot Boost • simulator only"]?.isChecked==true)31f else 23f;if(hypot(e.x-targetX,e.y-targetY)<=r){hits++;targetX=(40+Math.random()*(width-80).coerceAtLeast(1)).toFloat();targetY=(35+Math.random()*(height-70).coerceAtLeast(1)).toFloat();last=System.currentTimeMillis()};stats?.invoke(hits,attempts);invalidate();return true};return true}
